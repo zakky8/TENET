@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask TENET</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b242a'/%3E%3Cpath d='M6 26V16a10 10 0 0 1 20 0v10M11.4 26V16a4.600 4.600 0 0 1 9.200 0v10M16 26V16' fill='none' stroke='%23ffb59a' stroke-width='2.600' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root { --bg: #0b242a; --ink: #eef7f6; --soft: #a9c4c6; --thread: #ffb59a; --on: #24100a; --edge: rgb(255 255 255 / .16); --glass: linear-gradient(180deg, rgb(255 255 255 / .14), rgb(255 255 255 / .055)); color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100dvh; background: var(--bg); color: var(--ink); font: 17px/1.55 system-ui, sans-serif; }
+main { width: min(760px, 100% - 40px); margin: 0 auto; padding: clamp(40px, 11vh, 120px) 0 60px; }
+h1 { margin: 0; font-size: clamp(2.2rem, 7vw, 3.6rem); line-height: 1.02; letter-spacing: -.035em; } .lead { margin: 12px 0 30px; color: var(--soft); }
+form { display: grid; grid-template-columns: 1fr auto; gap: 10px; } label { grid-column: 1 / -1; color: var(--soft); }
+input { width: 100%; min-height: 54px; padding: 0 16px; border: 1px solid rgb(255 255 255 / .28); border-radius: 14px; background: rgb(4 18 22 / .62); color: inherit; font: inherit; }
+button { min-height: 54px; padding: 0 24px; border: 0; border-radius: 14px; background: var(--thread); box-shadow: inset 0 1px 0 rgb(255 255 255 / .5); color: var(--on); font: 650 1rem/1 system-ui, sans-serif; cursor: pointer; transition: transform .16s cubic-bezier(.23, 1, .32, 1); } button:active { transform: scale(.97); } button:disabled { opacity: .55; cursor: default; }
+:focus-visible { outline: 2px solid var(--thread); outline-offset: 3px; } [hidden] { display: none !important; }
+ol { display: flex; gap: 8px; margin: 26px 0 0; padding: 0; list-style: none; } li { flex: 1; padding: 9px 4px; border: 1px solid var(--edge); border-radius: 14px; color: var(--soft); font-size: .92rem; text-align: center; transition: background-color .25s, color .25s; } li.done { border-color: transparent; background: var(--thread); color: var(--on); font-weight: 620; } li.failed { border-style: dashed; border-color: var(--thread); } li.stop { border-color: #ff8468; color: #ff8468; }
+#answer { min-height: 170px; margin-top: 12px; padding: 24px; border: 1px solid var(--edge); border-radius: 22px; background: var(--glass); box-shadow: inset 0 1px 0 rgb(255 255 255 / .22); white-space: pre-wrap; overflow-wrap: anywhere; } #answer.empty { color: var(--soft); } #answer small { display: block; margin-top: 16px; color: var(--soft); font-size: .92rem; }
+@media (max-width: 520px) { form { grid-template-columns: 1fr; } ol { gap: 5px; } li { font-size: .8rem; letter-spacing: -.01em; } } @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Ask me something</h1>
+  <p class="lead">I answer only what the sources of this project prove, and I show where it stands.</p>
+  <form id="ask"><label for="q">Your question</label><input id="q" maxlength="2000" autocomplete="off" enterkeyhint="send" required><button id="go">Ask</button></form>
+  <form id="key" hidden><label for="token">This door needs its token</label><input id="token" type="password" autocomplete="off" required><button>Open</button></form>
+  <ol id="steps" aria-hidden="true"></ol>
+  <div id="answer" class="empty" role="status">The answer comes here.</div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), names = { '01_question': 'Question', '02_evidence': 'Evidence', '03_draft': 'Draft', '04_proof': 'Proof', '05_reply': 'Reply' };
+let before = '', token = '';
+const lights = (list) => $('steps').replaceChildren(...list.map((s) => { const li = document.createElement('li'); li.id = s; li.textContent = names[s] ?? s.replace(/^\d+_/, ''); return li; }));
+const tell = (text, small = '') => { $('answer').className = ''; $('answer').textContent = text; if (small) { const s = document.createElement('small'); s.textContent = small; $('answer').append(s); } };
+async function ask(question) {
+  $('go').disabled = true; $('answer').className = 'empty'; $('answer').textContent = 'Looking for the proof.'; lights(Object.keys(names));
+  try {
+    const res = await fetch('/ask', { method: 'POST', headers: { 'content-type': 'application/json', ...(token ? { authorization: `Bearer ${token}` } : {}) }, body: JSON.stringify({ question, before }) });
+    if (!res.ok) { const e = await res.json().catch(() => ({})); if (res.status === 401) { $('key').hidden = false; $('token').focus(); } return tell(e.error ?? 'That did not work.'); }
+    const reader = res.body.pipeThrough(new TextDecoderStream()).getReader(); let rest = '', ended = false;
+    for (let r; !(r = await reader.read()).done; ) {
+      const rows = (rest + r.value).split('\n'); rest = rows.pop();
+      for (const line of rows.filter(Boolean).map((l) => JSON.parse(l))) {
+        if (line.steps) lights(line.steps);
+        if (line.step) $(line.step).className = line.what;
+        if (line.reply || line.none || line.error) { ended = true; tell(line.reply ?? line.none ?? line.error, line.reply ? `Case ${line.case}` : ''); }
+      }
+    }
+    if (!ended) tell('The connection ended before there was an answer.'); before = question;
+  } catch { tell('The door does not answer. Is it still open?'); } finally { $('go').disabled = false; }
+}
+$('ask').addEventListener('submit', (e) => { e.preventDefault(); ask($('q').value.trim()); });
+$('key').addEventListener('submit', (e) => { e.preventDefault(); token = $('token').value; $('key').hidden = true; if ($('q').value.trim()) ask($('q').value.trim()); });
+lights(Object.keys(names)); $('q').focus();
+</script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>TENET: an AI agent that answers only with proof</title>
+<meta name="description" content="TENET is one AI agent whose answers hang on your own sources. A script compares every statement letter for letter, and what has no proof is not sent. Open source, no packages, any model.">
+<link rel="canonical" href="https://zakky8.github.io/TENET/">
+<meta name="theme-color" content="#0b242a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="TENET: no answer without proof">
+<meta property="og:description" content="One AI agent whose answers hang on your own sources. Change a word and watch what falls.">
+<meta property="og:url" content="https://zakky8.github.io/TENET/">
+<meta property="og:image" content="https://zakky8.github.io/TENET/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The sentence A gift card is valid for 5 years hangs on its source. The number has fallen down.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/flex.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<noscript><link rel="stylesheet" href="nojs.css"></noscript>
+<script type="module" src="page.js"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"TENET","description":"One AI agent whose answers hang on your own sources. A script compares every statement letter for letter, and what has no proof is not sent.","url":"https://zakky8.github.io/TENET/","codeRepository":"https://github.com/zakky8/TENET","programmingLanguage":"TypeScript","runtimePlatform":"Node.js","license":"https://www.apache.org/licenses/LICENSE-2.0","author":{"@type":"Person","name":"ZAKKY","alternateName":"Team ZAKKY","url":"https://teamzakky.com/"}}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+  <a class="name" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 27V16a12 12 0 0 1 24 0v11M10.500 27V16a5.500 5.500 0 0 1 11 0v11M16 27V16"/></svg>TENET</a>
+  <nav aria-label="On this page"><a href="#how">How it works</a><a href="#plan">Acting</a><a href="#measured">Measured</a><a href="#start">Start</a></nav>
+  <a class="btn" href="https://github.com/zakky8/TENET">GitHub</a>
+</header>
+
+<main id="main">
+<section class="hero" aria-labelledby="h">
+  <h1 id="h">No answer without proof.</h1>
+  <p class="lead">TENET is one AI agent, and its answers hang on your sources.<span class="play"> Change a word and watch what falls.</span></p>
+  <noscript><p class="lead">The parts of this page that you can play with need JavaScript. Everything else works without it.</p></noscript>
+  <div class="rig">
+    <div class="stage" id="stage">
+      <p class="cap">The quoted sentence from gift-cards.md</p>
+      <p class="slab"><span>A gift card is valid for 3 years.</span></p>
+      <p class="cap under">The answer of the agent</p>
+      <p class="said">A gift card is valid for 3 years.</p>
+    </div>
+    <div class="ground">
+      <div class="verdict" role="status"><p class="big" id="verdict">It holds.</p><p id="why">The whole passage, letter for letter. The script signs this alone.</p></div>
+      <div class="tricks" id="tricks" role="group" aria-label="Change what the agent says"></div>
+      <form class="own" id="form" hidden><label for="own">The agent says</label><input id="own" type="text" maxlength="200" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" value="A gift card is valid for 3 years."></form>
+    </div>
+  </div>
+</section>
+
+<section class="how" id="how" aria-labelledby="how-h">
+  <h2 id="how-h">One agent walks through folders.</h2>
+  <p class="text">Every step is a folder with a contract in plain text: what it reads, what it does, how it is checked. The same agent does one after the other, and the files are its memory.</p>
+  <div class="line" id="line"></div>
+  <div class="sheet" id="sheet">
+    <div class="about"><p class="purpose">A question becomes evidence, a draft, a proof and a reply. Each of them is a file that you can open.</p></div>
+    <pre class="file"><code>workspaces/answer/
+  01_question/   script
+  02_evidence/   script
+  03_draft/      model
+  04_proof/      script, then a judge
+  05_reply/      script</code></pre>
+  </div>
+</section>
+
+<section class="plan" id="plan" aria-labelledby="plan-h">
+  <div class="words">
+    <h2 id="plan-h">It plans. You say yes.</h2>
+    <p class="text">The model never holds a tool. It writes a plan into a file, and your yes counts for exactly this plan. <span class="play">Say yes, then change the day.</span></p>
+    <form class="call" id="call">
+      <label for="order">Order</label><select id="order"><option>1042</option><option>1044</option></select>
+      <label for="day">Arrives on</label><input id="day" type="date" value="2027-01-08" min="2027-01-01" max="2027-12-31" required>
+      <button class="btn solid" id="yes" type="submit">Yes, do it</button>
+    </form>
+    <p class="says" id="says" role="status">Nobody has said yes. Nothing runs.</p>
+  </div>
+  <div class="stage" id="yes-stage"><p class="said code">orders.move {"order": "1042", "day": "2027-01-08"}</p></div>
+</section>
+
+<section class="measured" id="measured" aria-labelledby="measured-h">
+  <h2 id="measured-h">128 tricks. The script signs none.</h2>
+  <p class="text">I gave 77 true statements and 128 tricked ones to the proof.<span class="play"> Pick a plate and read it.</span> The script signs only a whole passage, letter for letter, and leaves the rest to a judge. In one trial, Claude Sonnet 5.6 as the judge decided 125 of the 129 open ones correctly and let 3 tricks through.</p>
+  <p class="text">I wrote these statements myself, and I improved the script and the judge's instructions with them. So they show what TENET was built against, and not what it will meet next.</p>
+  <div class="stage" id="field"></div>
+  <div class="ground">
+    <ul class="legend">
+      <li class="holds"><b>24</b> <span>hold<span class="play"> on two threads</span>. They are whole passages, and all of them are true.</span></li>
+      <li class="hangs"><b>129</b> <span>hang<span class="play"> on one thread</span> and wait for a judge: 53 true ones and 76 tricks.</span></li>
+      <li class="falls"><b>52</b> <span>fell at once. All of them are tricks.</span></li>
+    </ul>
+    <div class="pick" id="pick" hidden>
+      <label for="kind">Show me</label><select id="kind"></select><button class="btn" id="next" type="button">Next one</button>
+    </div>
+    <div class="card" id="card" role="status"></div>
+  </div>
+</section>
+
+<section class="limits" aria-labelledby="limits-h">
+  <h2 id="limits-h">What it cannot do</h2>
+  <dl>
+    <div><dt>Know if your sources are right</dt><dd>It proves that a sentence is in your files. A wrong file gives a proven wrong answer.</dd></div>
+    <div><dt>Do without a judge</dt><dd>What the script signs is in your files, letter for letter. Everything else is decided by a model or a person, and both can be wrong.</dd></div>
+    <div><dt>Answer thousands at once</dt><dd>A reply usually takes one or two calls to a model, and some wait for a person. For a live chat with a crowd it is the wrong tool.</dd></div>
+    <div><dt>Hold back a coding agent</dt><dd>Such an agent has your rights, and the folders only tell it the rules. When you need a wall, let the engine call the model.</dd></div>
+  </dl>
+</section>
+
+<section class="start" id="start" aria-labelledby="start-h">
+  <h2 id="start-h">Start</h2>
+  <p class="text">You need Node 22.18 or newer, and nothing else. Without a model, TENET answers with whole passages of your files. Name a model from Anthropic, OpenAI or your own computer, and it writes the draft.</p>
+  <div class="ways">
+    <div><h3>Ask it something</h3><pre class="file"><code>git clone https://github.com/zakky8/TENET
+cd TENET
+node tenet ask "How long can I send a lamp back?"</code></pre></div>
+    <div><h3>Make your next project from it</h3><pre class="file"><code>node tenet new ../my-agent
+cd ../my-agent
+node tenet add support --like answer</code></pre></div>
+    <div><h3>Open it with a coding agent</h3><p>Claude Code, Codex, Gemini CLI and others read <code>AGENTS.md</code> and find their way through the folders by themselves.</p></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="stage" id="letters" aria-hidden="true"></div>
+  <p class="same">TENET reads the same in both directions. And every passage it signs reads the same in the answer as in the source.</p>
+  <p class="small">Made by <a href="https://teamzakky.com/">ZAKKY</a>. The code is free under the <a href="https://github.com/zakky8/TENET/blob/main/LICENSE">Apache licence 2.0</a>. The folders follow the <a href="https://arxiv.org/abs/2603.16021">Interpretable Context Methodology</a> by Jake Van Clief and David McDermott.</p>
+</footer>
+</body>
+</html>

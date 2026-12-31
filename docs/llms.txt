@@ -1,0 +1,19 @@
+# TENET
+
+> TENET is an open source AI agent that answers only with proof. Every statement needs a quote from the user's own files, and a script compares both letter for letter. What has no proof is not sent. It is made by ZAKKY (Team ZAKKY), https://teamzakky.com.
+
+- One agent walks through numbered folders. The CONTEXT.md of a folder is the contract of one step: its prompt, its settings and its documentation.
+- An answer has five steps: question, evidence, draft, proof, reply. Each step writes one file.
+- The proof is a script. It signs only a whole passage, letter for letter. A wrong number or link is refused, and everything else goes to a judge: a person, or a second question to the model.
+- To act, the agent writes a plan, and a script compares it with a table: allowed, needs a yes, or never. A yes counts for exactly this plan.
+- It runs on Node 22.18 or newer, without any package. Models: Claude, OpenAI, Ollama, or any place with the "chat completions" form. Without a model it answers with exact quotes.
+- `node tenet new ../my-agent` makes a new project from it.
+- Licence: Apache 2.0.
+
+## Links
+
+- [Website, with a playable proof](https://zakky8.github.io/TENET/)
+- [Code](https://github.com/zakky8/TENET)
+- [README](https://github.com/zakky8/TENET/blob/main/README.md)
+- [What the proof catches, counted](https://github.com/zakky8/TENET/blob/main/measure/RESULTS.md)
+- [What it does not protect](https://github.com/zakky8/TENET/blob/main/SECURITY.md)

@@ -1,8 +1,0 @@
-.DS_Store
-.git/
-.gitignore
-.svn/
-*.bak
-*.orig
-*.tmp
-*.tgz

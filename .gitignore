@@ -1,25 +1,6 @@
-node_modules/
-dist/
-.turbo/
-*.log
 .env
-.env.local
-.env.*.local
-coverage/
-.tsbuildinfo
-*.tsbuildinfo
+node_modules/
+workspaces/*/cases/*
+!workspaces/*/cases/.gitkeep
+*.log
 .DS_Store
-.idea/
-.vscode/*
-!.vscode/settings.json
-!.vscode/extensions.json
-.pnpm-store/
-storage/
-*.pid
-*.seed
-.cache/
-# transient snippet written by scripts/check-readme-ts.mjs (README fenced-TS gate)
-**/examples/__readme_check__.ts
-
-# operating manual kept local-only (like .upgrade/) — not pushed
-CLAUDE.md

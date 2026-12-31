@@ -1,0 +1,4 @@
+/* Without JavaScript the playable parts stay away, and the two sentences stand still. */
+.play, #tricks, #line, #field, #letters, #yes-stage, #call, #says, .card { display: none !important; }
+#stage { min-height: 300px; }
+.plan { grid-template-columns: minmax(0, 1fr); } .sheet { margin-top: 28px; } .sheet .file { min-height: 0; } .measured .ground { margin-top: 28px; }
