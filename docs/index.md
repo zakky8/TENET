@@ -76,3 +76,5 @@ Measured, not marketed:
 - **[llms.txt](https://github.com/zakky8/TENET/blob/main/llms.txt)** — an LLM-readable index of the whole project.
 
 Apache-2.0. Free to use, self-host, and modify.
+
+Made by ZAKKY, [teamzakky.com](https://teamzakky.com/tenet).
